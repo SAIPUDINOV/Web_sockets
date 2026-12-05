@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>WS Чат</title>
+</head>
+<body>
+    <h3>Онлайн: <span id="online">0</span></h3>
+    <div id="chat" style="height:300px; overflow-y:auto; border:1px solid #ccc; padding:10px; margin-bottom:10px; background:#f9f9f9;"></div>
+    
+    <input id="name" placeholder="Ваш ник" value="User">
+    <button onclick="setName()">Войти</button><br><br>
+    
+    <input id="msg" placeholder="Сообщение" style="width:300px;">
+    <button onclick="sendMsg()">Отправить</button>
+    
+    <script src="client.js"></script>
+</body>
+</html>
