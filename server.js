@@ -32,9 +32,20 @@ const server = http.createServer((req, res) => {
 const wss = new WebSocket.Server({ server });
 const clients = new Set();
 
+
+function broadcastOnline() {
+    const msg = JSON.stringify({ type: 'online', count: clients.size });
+    for (const c of clients) {
+        if (c.readyState === WebSocket.OPEN) c.send(msg);
+    }
+}
+
 wss.on('connection', (ws) => {
     clients.add(ws);
+    broadcastOnline();                 // +1
+    clients.add(ws);
     console.log('Подключен. Всего:', clients.size);
+
 
     ws.on('message', (message) => {
         const data = message.toString();
@@ -47,6 +58,7 @@ wss.on('connection', (ws) => {
 
     ws.on('close', () => {
         clients.delete(ws);
+        broadcastOnline();
         console.log('Отключен. Всего:', clients.size);
     });
 });

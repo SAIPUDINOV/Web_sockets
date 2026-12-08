@@ -15,8 +15,10 @@ ws.onmessage = (event) => {
         const data = JSON.parse(event.data);
         if (data.type === 'online') {
             onlineSpan.textContent = data.count;
+            onlineSpan.innerHTML=data.count;
             return;
         }
+        
     } catch (e) {
         // Это обычное текстовое сообщение
         const p = document.createElement('p');
@@ -47,3 +49,8 @@ function setName() {
 msgInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') sendMsg();
 });
+
+
+function online(){
+
+}
